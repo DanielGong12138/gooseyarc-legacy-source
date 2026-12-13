@@ -1,0 +1,306 @@
+--- rocket/金手指补丁后/src/platform/libretro/libretro.c
++++ rocket/金手指补丁前（本目录）/src/platform/libretro/libretro.c
+@@ -23,8 +23,6 @@
+ #include <mgba/gba/core.h>
+ #include <mgba/gba/interface.h>
+ #include <mgba/internal/gba/gba.h>
+-#include <mgba/internal/gba/cheats.h>
+-#include "../../gba/cheats/gameshark.h"
+ #endif
+ #include <mgba-util/memory.h>
+ #include <mgba-util/vfs.h>
+@@ -1059,46 +1057,58 @@
+ 
+ void retro_cheat_set(unsigned index, bool enabled, const char* code) {
+ 	UNUSED(index);
+-	if (!enabled || !code) {
+-		return;
+-	}
++	UNUSED(enabled);
+ 	struct mCheatDevice* device = core->cheatDevice(core);
+-	/* 鹅改：每条金手指一个独立的 set，GS v1/v2 与 v3 等格式不会互相锁定 */
+-	struct mCheatSet* cheatSet = device->createSet(device, NULL);
+-	mCheatAddSet(device, cheatSet);
+-	int type = 0;
++	struct mCheatSet* cheatSet = NULL;
++	if (mCheatSetsSize(&device->cheats)) {
++		cheatSet = *mCheatSetsGetPointer(&device->cheats, 0);
++	} else {
++		cheatSet = device->createSet(device, NULL);
++		mCheatAddSet(device, cheatSet);
++	}
++// Convert the super wonky unportable libretro format to something normal
+ #ifdef M_CORE_GBA
+-	if (core->platform(core) == mPLATFORM_GBA && code[0] == '!') {
+-		const char* bar = strchr(code, '|');
+-		if (bar) {
+-			size_t n = (size_t) (bar - code);
+-			if (n == 3 && !strncmp(code, "!CB", 3)) type = GBA_CHEAT_CODEBREAKER;
+-			else if (n == 4 && !strncmp(code, "!RAW", 4)) type = GBA_CHEAT_VBA;
+-			else if (n == 4 && !strncmp(code, "!GS1", 4)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_GSAV1); type = GBA_CHEAT_GAMESHARK; }
+-			else if (n == 5 && !strncmp(code, "!GS1R", 5)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_GSAV1_RAW); type = GBA_CHEAT_GAMESHARK; }
+-			else if (n == 4 && !strncmp(code, "!GS3", 4)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_PARV3); type = GBA_CHEAT_PRO_ACTION_REPLAY; }
+-			else if (n == 5 && !strncmp(code, "!GS3R", 5)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_PARV3_RAW); type = GBA_CHEAT_PRO_ACTION_REPLAY; }
+-			code = bar + 1;
++	if (core->platform(core) == mPLATFORM_GBA) {
++		char realCode[] = "XXXXXXXX XXXXXXXX";
++		size_t len = strlen(code) + 1; // Include null terminator
++		size_t i, pos;
++		for (i = 0, pos = 0; i < len; ++i) {
++			if (isspace((int) code[i]) || code[i] == '+') {
++				realCode[pos] = ' ';
++			} else {
++				realCode[pos] = code[i];
++			}
++			if ((pos == 13 && (realCode[pos] == ' ' || !realCode[pos])) || pos == 17) {
++				realCode[pos] = '\0';
++				mCheatAddLine(cheatSet, realCode, 0);
++				pos = 0;
++				continue;
++			}
++			++pos;
+ 		}
+ 	}
+ #endif
+-	char line[64];
+-	size_t pos = 0;
+-	for (const char* p = code;; ++p) {
+-		char ch = *p;
+-		if (!ch || ch == '+' || ch == '\n' || ch == '\r' || ch == ';') {
+-			while (pos && line[pos - 1] == ' ') --pos;
+-			line[pos] = '\0';
+-			if (pos) {
+-				mCheatAddLine(cheatSet, line, type);
++#ifdef M_CORE_GB
++	if (core->platform(core) == mPLATFORM_GB) {
++		char realCode[] = "XXX-XXX-XXX";
++		size_t len = strlen(code) + 1; // Include null terminator
++		size_t i, pos;
++		for (i = 0, pos = 0; i < len; ++i) {
++			if (isspace((int) code[i]) || code[i] == '+') {
++				realCode[pos] = '\0';
++			} else {
++				realCode[pos] = code[i];
+ 			}
+-			pos = 0;
+-			if (!ch) break;
+-			continue;
++			if (pos == 11 || !realCode[pos]) {
++				realCode[pos] = '\0';
++				mCheatAddLine(cheatSet, realCode, 0);
++				pos = 0;
++				continue;
++			}
++			++pos;
+ 		}
+-		if (pos == 0 && ch == ' ') continue;
+-		if (pos < sizeof(line) - 1) line[pos++] = ch;
+ 	}
++#endif
+ 	if (cheatSet->refresh) {
+ 		cheatSet->refresh(cheatSet, device);
+ 	}
+--- sg/金手指补丁后/src/platform/libretro/libretro.c
++++ sg/金手指补丁前（本目录）/src/platform/libretro/libretro.c
+@@ -23,8 +23,6 @@
+ #include <mgba/gba/core.h>
+ #include <mgba/gba/interface.h>
+ #include <mgba/internal/gba/gba.h>
+-#include <mgba/internal/gba/cheats.h>
+-#include "../../gba/cheats/gameshark.h"
+ #endif
+ #include <mgba-util/memory.h>
+ #include <mgba-util/vfs.h>
+@@ -1059,46 +1057,58 @@
+ 
+ void retro_cheat_set(unsigned index, bool enabled, const char* code) {
+ 	UNUSED(index);
+-	if (!enabled || !code) {
+-		return;
+-	}
++	UNUSED(enabled);
+ 	struct mCheatDevice* device = core->cheatDevice(core);
+-	/* 鹅改：每条金手指一个独立的 set，GS v1/v2 与 v3 等格式不会互相锁定 */
+-	struct mCheatSet* cheatSet = device->createSet(device, NULL);
+-	mCheatAddSet(device, cheatSet);
+-	int type = 0;
++	struct mCheatSet* cheatSet = NULL;
++	if (mCheatSetsSize(&device->cheats)) {
++		cheatSet = *mCheatSetsGetPointer(&device->cheats, 0);
++	} else {
++		cheatSet = device->createSet(device, NULL);
++		mCheatAddSet(device, cheatSet);
++	}
++// Convert the super wonky unportable libretro format to something normal
+ #ifdef M_CORE_GBA
+-	if (core->platform(core) == mPLATFORM_GBA && code[0] == '!') {
+-		const char* bar = strchr(code, '|');
+-		if (bar) {
+-			size_t n = (size_t) (bar - code);
+-			if (n == 3 && !strncmp(code, "!CB", 3)) type = GBA_CHEAT_CODEBREAKER;
+-			else if (n == 4 && !strncmp(code, "!RAW", 4)) type = GBA_CHEAT_VBA;
+-			else if (n == 4 && !strncmp(code, "!GS1", 4)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_GSAV1); type = GBA_CHEAT_GAMESHARK; }
+-			else if (n == 5 && !strncmp(code, "!GS1R", 5)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_GSAV1_RAW); type = GBA_CHEAT_GAMESHARK; }
+-			else if (n == 4 && !strncmp(code, "!GS3", 4)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_PARV3); type = GBA_CHEAT_PRO_ACTION_REPLAY; }
+-			else if (n == 5 && !strncmp(code, "!GS3R", 5)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_PARV3_RAW); type = GBA_CHEAT_PRO_ACTION_REPLAY; }
+-			code = bar + 1;
++	if (core->platform(core) == mPLATFORM_GBA) {
++		char realCode[] = "XXXXXXXX XXXXXXXX";
++		size_t len = strlen(code) + 1; // Include null terminator
++		size_t i, pos;
++		for (i = 0, pos = 0; i < len; ++i) {
++			if (isspace((int) code[i]) || code[i] == '+') {
++				realCode[pos] = ' ';
++			} else {
++				realCode[pos] = code[i];
++			}
++			if ((pos == 13 && (realCode[pos] == ' ' || !realCode[pos])) || pos == 17) {
++				realCode[pos] = '\0';
++				mCheatAddLine(cheatSet, realCode, 0);
++				pos = 0;
++				continue;
++			}
++			++pos;
+ 		}
+ 	}
+ #endif
+-	char line[64];
+-	size_t pos = 0;
+-	for (const char* p = code;; ++p) {
+-		char ch = *p;
+-		if (!ch || ch == '+' || ch == '\n' || ch == '\r' || ch == ';') {
+-			while (pos && line[pos - 1] == ' ') --pos;
+-			line[pos] = '\0';
+-			if (pos) {
+-				mCheatAddLine(cheatSet, line, type);
++#ifdef M_CORE_GB
++	if (core->platform(core) == mPLATFORM_GB) {
++		char realCode[] = "XXX-XXX-XXX";
++		size_t len = strlen(code) + 1; // Include null terminator
++		size_t i, pos;
++		for (i = 0, pos = 0; i < len; ++i) {
++			if (isspace((int) code[i]) || code[i] == '+') {
++				realCode[pos] = '\0';
++			} else {
++				realCode[pos] = code[i];
+ 			}
+-			pos = 0;
+-			if (!ch) break;
+-			continue;
++			if (pos == 11 || !realCode[pos]) {
++				realCode[pos] = '\0';
++				mCheatAddLine(cheatSet, realCode, 0);
++				pos = 0;
++				continue;
++			}
++			++pos;
+ 		}
+-		if (pos == 0 && ch == ' ') continue;
+-		if (pos < sizeof(line) - 1) line[pos++] = ch;
+ 	}
++#endif
+ 	if (cheatSet->refresh) {
+ 		cheatSet->refresh(cheatSet, device);
+ 	}
+--- independent/金手指补丁后/src/platform/libretro/libretro.c
++++ independent/金手指补丁前（本目录）/src/platform/libretro/libretro.c
+@@ -23,8 +23,6 @@
+ #include <mgba/gba/core.h>
+ #include <mgba/gba/interface.h>
+ #include <mgba/internal/gba/gba.h>
+-#include <mgba/internal/gba/cheats.h>
+-#include "../../gba/cheats/gameshark.h"
+ #endif
+ #include <mgba-util/memory.h>
+ #include <mgba-util/vfs.h>
+@@ -1059,46 +1057,58 @@
+ 
+ void retro_cheat_set(unsigned index, bool enabled, const char* code) {
+ 	UNUSED(index);
+-	if (!enabled || !code) {
+-		return;
+-	}
++	UNUSED(enabled);
+ 	struct mCheatDevice* device = core->cheatDevice(core);
+-	/* 鹅改：每条金手指一个独立的 set，GS v1/v2 与 v3 等格式不会互相锁定 */
+-	struct mCheatSet* cheatSet = device->createSet(device, NULL);
+-	mCheatAddSet(device, cheatSet);
+-	int type = 0;
++	struct mCheatSet* cheatSet = NULL;
++	if (mCheatSetsSize(&device->cheats)) {
++		cheatSet = *mCheatSetsGetPointer(&device->cheats, 0);
++	} else {
++		cheatSet = device->createSet(device, NULL);
++		mCheatAddSet(device, cheatSet);
++	}
++// Convert the super wonky unportable libretro format to something normal
+ #ifdef M_CORE_GBA
+-	if (core->platform(core) == mPLATFORM_GBA && code[0] == '!') {
+-		const char* bar = strchr(code, '|');
+-		if (bar) {
+-			size_t n = (size_t) (bar - code);
+-			if (n == 3 && !strncmp(code, "!CB", 3)) type = GBA_CHEAT_CODEBREAKER;
+-			else if (n == 4 && !strncmp(code, "!RAW", 4)) type = GBA_CHEAT_VBA;
+-			else if (n == 4 && !strncmp(code, "!GS1", 4)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_GSAV1); type = GBA_CHEAT_GAMESHARK; }
+-			else if (n == 5 && !strncmp(code, "!GS1R", 5)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_GSAV1_RAW); type = GBA_CHEAT_GAMESHARK; }
+-			else if (n == 4 && !strncmp(code, "!GS3", 4)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_PARV3); type = GBA_CHEAT_PRO_ACTION_REPLAY; }
+-			else if (n == 5 && !strncmp(code, "!GS3R", 5)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_PARV3_RAW); type = GBA_CHEAT_PRO_ACTION_REPLAY; }
+-			code = bar + 1;
++	if (core->platform(core) == mPLATFORM_GBA) {
++		char realCode[] = "XXXXXXXX XXXXXXXX";
++		size_t len = strlen(code) + 1; // Include null terminator
++		size_t i, pos;
++		for (i = 0, pos = 0; i < len; ++i) {
++			if (isspace((int) code[i]) || code[i] == '+') {
++				realCode[pos] = ' ';
++			} else {
++				realCode[pos] = code[i];
++			}
++			if ((pos == 13 && (realCode[pos] == ' ' || !realCode[pos])) || pos == 17) {
++				realCode[pos] = '\0';
++				mCheatAddLine(cheatSet, realCode, 0);
++				pos = 0;
++				continue;
++			}
++			++pos;
+ 		}
+ 	}
+ #endif
+-	char line[64];
+-	size_t pos = 0;
+-	for (const char* p = code;; ++p) {
+-		char ch = *p;
+-		if (!ch || ch == '+' || ch == '\n' || ch == '\r' || ch == ';') {
+-			while (pos && line[pos - 1] == ' ') --pos;
+-			line[pos] = '\0';
+-			if (pos) {
+-				mCheatAddLine(cheatSet, line, type);
++#ifdef M_CORE_GB
++	if (core->platform(core) == mPLATFORM_GB) {
++		char realCode[] = "XXX-XXX-XXX";
++		size_t len = strlen(code) + 1; // Include null terminator
++		size_t i, pos;
++		for (i = 0, pos = 0; i < len; ++i) {
++			if (isspace((int) code[i]) || code[i] == '+') {
++				realCode[pos] = '\0';
++			} else {
++				realCode[pos] = code[i];
+ 			}
+-			pos = 0;
+-			if (!ch) break;
+-			continue;
++			if (pos == 11 || !realCode[pos]) {
++				realCode[pos] = '\0';
++				mCheatAddLine(cheatSet, realCode, 0);
++				pos = 0;
++				continue;
++			}
++			++pos;
+ 		}
+-		if (pos == 0 && ch == ' ') continue;
+-		if (pos < sizeof(line) - 1) line[pos++] = ch;
+ 	}
++#endif
+ 	if (cheatSet->refresh) {
+ 		cheatSet->refresh(cheatSet, device);
+ 	}

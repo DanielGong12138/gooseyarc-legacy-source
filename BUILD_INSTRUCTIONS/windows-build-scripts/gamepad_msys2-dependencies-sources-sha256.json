@@ -1,0 +1,1793 @@
+{
+  "mingw-w64-x86_64-brotli": {
+    "FILENAME": [
+      "mingw-w64-x86_64-brotli-1.2.1-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-brotli"
+    ],
+    "BASE": [
+      "mingw-w64-brotli"
+    ],
+    "VERSION": [
+      "1.2.1-1"
+    ],
+    "DESC": [
+      "Brotli compression library (mingw-w64)"
+    ],
+    "CSIZE": [
+      "450784"
+    ],
+    "ISIZE": [
+      "2196082"
+    ],
+    "SHA256SUM": [
+      "3163fae24021624b49d3372a6a7fe05c0f3e01b301e65fcbcb3a95557019fb2d"
+    ],
+    "URL": [
+      "https://github.com/google/brotli"
+    ],
+    "LICENSE": [
+      "spdx:MIT"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1792736555"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/39910343722/job/120271643590)"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-cmake",
+      "mingw-w64-x86_64-ninja"
+    ]
+  },
+  "mingw-w64-x86_64-bzip2": {
+    "FILENAME": [
+      "mingw-w64-x86_64-bzip2-1.0.8-4-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-bzip2"
+    ],
+    "BASE": [
+      "mingw-w64-bzip2"
+    ],
+    "VERSION": [
+      "1.0.8-4"
+    ],
+    "DESC": [
+      "A high-quality data compression program (mingw-w64)"
+    ],
+    "CSIZE": [
+      "95428"
+    ],
+    "ISIZE": [
+      "513149"
+    ],
+    "SHA256SUM": [
+      "123768f30ae14ba654a6feb70f8526146a331bc85f831a91a549ffb3f6cbffc7"
+    ],
+    "URL": [
+      "https://sourceware.org/bzip2/"
+    ],
+    "LICENSE": [
+      "custom"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1786713523"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/31803563300/job/94776980328)"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-autotools",
+      "mingw-w64-x86_64-cc"
+    ]
+  },
+  "mingw-w64-x86_64-cc-libs": {
+    "FILENAME": [
+      "mingw-w64-x86_64-cc-libs-16.2.0-7-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-cc-libs"
+    ],
+    "BASE": [
+      "mingw-w64-gcc"
+    ],
+    "VERSION": [
+      "16.2.0-7"
+    ],
+    "DESC": [
+      "C++ Standard Library (mingw-w64)"
+    ],
+    "CSIZE": [
+      "2346"
+    ],
+    "ISIZE": [
+      "0"
+    ],
+    "SHA256SUM": [
+      "3d9d4492e35157087ab0db79b2aa0610909d5f6e18bfdc1035dd4a24544cc577"
+    ],
+    "URL": [
+      "https://gcc.gnu.org"
+    ],
+    "LICENSE": [
+      "spdx:GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1794583230"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/43451381757/job/131974158484)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-libgcc=16.2.0-7",
+      "mingw-w64-x86_64-libstdc++=16.2.0-7"
+    ],
+    "MAKEDEPENDS": [
+      "flex",
+      "mingw-w64-x86_64-gcc",
+      "mingw-w64-x86_64-gcc-ada",
+      "mingw-w64-x86_64-autotools",
+      "mingw-w64-x86_64-binutils",
+      "mingw-w64-x86_64-crt",
+      "mingw-w64-x86_64-headers",
+      "mingw-w64-x86_64-gmp",
+      "mingw-w64-x86_64-isl",
+      "mingw-w64-x86_64-libiconv",
+      "mingw-w64-x86_64-mpc",
+      "mingw-w64-x86_64-mpfr",
+      "mingw-w64-x86_64-python",
+      "mingw-w64-x86_64-texinfo",
+      "mingw-w64-x86_64-windows-default-manifest",
+      "mingw-w64-x86_64-winpthreads",
+      "mingw-w64-x86_64-zlib",
+      "mingw-w64-x86_64-zstd"
+    ]
+  },
+  "mingw-w64-x86_64-dbus": {
+    "FILENAME": [
+      "mingw-w64-x86_64-dbus-1.16.4-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-dbus"
+    ],
+    "BASE": [
+      "mingw-w64-dbus"
+    ],
+    "VERSION": [
+      "1.16.4-1"
+    ],
+    "DESC": [
+      "Freedesktop.org message bus system (mingw-w64)"
+    ],
+    "CSIZE": [
+      "639798"
+    ],
+    "ISIZE": [
+      "3313679"
+    ],
+    "SHA256SUM": [
+      "0a106a41090a069ef1f97cea3c58ae87b15d9c91cad177d03a459959da2837eb"
+    ],
+    "URL": [
+      "https://www.freedesktop.org/wiki/Software/dbus"
+    ],
+    "LICENSE": [
+      "spdx:AFL-2.1 OR GPL-2.0-or-later"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1794562251"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/43401625260/job/131805623980)"
+    ],
+    "OPTDEPENDS": [
+      "mingw-w64-x86_64-dbus-doc: html documentation"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-cmake",
+      "mingw-w64-x86_64-doxygen",
+      "mingw-w64-x86_64-expat",
+      "mingw-w64-x86_64-glib2",
+      "mingw-w64-x86_64-ninja",
+      "mingw-w64-x86_64-pkgconf"
+    ]
+  },
+  "mingw-w64-x86_64-double-conversion": {
+    "FILENAME": [
+      "mingw-w64-x86_64-double-conversion-3.4.0-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-double-conversion"
+    ],
+    "BASE": [
+      "mingw-w64-double-conversion"
+    ],
+    "VERSION": [
+      "3.4.0-1"
+    ],
+    "DESC": [
+      "Binary-decimal and decimal-binary routines for IEEE doubles (mingw-w64)"
+    ],
+    "CSIZE": [
+      "70782"
+    ],
+    "ISIZE": [
+      "327988"
+    ],
+    "SHA256SUM": [
+      "ae3a1df8920ecf4965e72419eb101f0a8807fb9b06d57326d6c5a4986fc5acc2"
+    ],
+    "URL": [
+      "https://github.com/google/double-conversion"
+    ],
+    "LICENSE": [
+      "spdx:BSD-3-Clause"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1768227757"
+    ],
+    "PACKAGER": [
+      "CI (msys2/msys2-autobuild/a72b8c90/20922664550)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-cc-libs"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-cmake",
+      "mingw-w64-x86_64-ninja"
+    ]
+  },
+  "mingw-w64-x86_64-expat": {
+    "FILENAME": [
+      "mingw-w64-x86_64-expat-2.10.0-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-expat"
+    ],
+    "BASE": [
+      "mingw-w64-expat"
+    ],
+    "VERSION": [
+      "2.10.0-1"
+    ],
+    "DESC": [
+      "An XML parser library (mingw-w64)"
+    ],
+    "CSIZE": [
+      "198292"
+    ],
+    "ISIZE": [
+      "857278"
+    ],
+    "SHA256SUM": [
+      "5db410fd909aa6b25e063d720ed36211efaf2de6c39a9e984cf0f494a4f573d3"
+    ],
+    "URL": [
+      "https://libexpat.github.io/"
+    ],
+    "LICENSE": [
+      "spdx:MIT"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1793655821"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/41530756587/job/125570006466)"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-cmake",
+      "mingw-w64-x86_64-ninja"
+    ]
+  },
+  "mingw-w64-x86_64-fontconfig": {
+    "FILENAME": [
+      "mingw-w64-x86_64-fontconfig-2.18.3-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-fontconfig"
+    ],
+    "BASE": [
+      "mingw-w64-fontconfig"
+    ],
+    "VERSION": [
+      "2.18.3-1"
+    ],
+    "DESC": [
+      "A library for configuring and customizing font access (mingw-w64)"
+    ],
+    "CSIZE": [
+      "304420"
+    ],
+    "ISIZE": [
+      "1877714"
+    ],
+    "SHA256SUM": [
+      "7cdd32ad27ee9f8d176698744f3efa123feba57cecb833e87c221b50cd7224d1"
+    ],
+    "URL": [
+      "https://wiki.freedesktop.org/www/Software/fontconfig/"
+    ],
+    "LICENSE": [
+      "custom"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1786085145"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/31154837955/job/92791986382)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-cc-libs",
+      "mingw-w64-x86_64-expat",
+      "mingw-w64-x86_64-freetype"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-meson",
+      "mingw-w64-x86_64-gperf"
+    ]
+  },
+  "mingw-w64-x86_64-freetype": {
+    "FILENAME": [
+      "mingw-w64-x86_64-freetype-2.15.0-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-freetype"
+    ],
+    "BASE": [
+      "mingw-w64-freetype"
+    ],
+    "VERSION": [
+      "2.15.0-1"
+    ],
+    "DESC": [
+      "TrueType font rendering library (mingw-w64)"
+    ],
+    "CSIZE": [
+      "640301"
+    ],
+    "ISIZE": [
+      "2952206"
+    ],
+    "SHA256SUM": [
+      "426bd4e0e979118682be881ace475ef4d3ff1668084ac796350fb7e0504b82ef"
+    ],
+    "URL": [
+      "https://www.freetype.org/"
+    ],
+    "LICENSE": [
+      "spdx:GPL-2.0-or-later OR FTL"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1791961727"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/38526321298/job/115727408100)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-cc-libs",
+      "mingw-w64-x86_64-brotli",
+      "mingw-w64-x86_64-bzip2",
+      "mingw-w64-x86_64-libpng",
+      "mingw-w64-x86_64-zlib",
+      "mingw-w64-x86_64-harfbuzz"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-meson",
+      "mingw-w64-x86_64-ninja",
+      "mingw-w64-x86_64-pkgconf",
+      "mingw-w64-x86_64-cc"
+    ]
+  },
+  "mingw-w64-x86_64-gettext-runtime": {
+    "FILENAME": [
+      "mingw-w64-x86_64-gettext-runtime-1.0-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-gettext-runtime"
+    ],
+    "BASE": [
+      "mingw-w64-gettext"
+    ],
+    "VERSION": [
+      "1.0-1"
+    ],
+    "DESC": [
+      "GNU internationalization runtime library (mingw-w64)"
+    ],
+    "CSIZE": [
+      "427276"
+    ],
+    "ISIZE": [
+      "2823016"
+    ],
+    "SHA256SUM": [
+      "be68d7f260633284b910c588c6d82ee304a81c8817a686d2cd9df83f872c27af"
+    ],
+    "URL": [
+      "https://www.gnu.org/software/gettext/"
+    ],
+    "LICENSE": [
+      "spdx:GPL-3.0-or-later AND LGPL-2.1-or-later"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1769861809"
+    ],
+    "PACKAGER": [
+      "CI (msys2/msys2-autobuild/59a03c95/21544284235)"
+    ],
+    "CONFLICTS": [
+      "mingw-w64-x86_64-gettext<=0.22.4-3"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-cc-libs",
+      "mingw-w64-x86_64-libiconv"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-autotools",
+      "mingw-w64-x86_64-ncurses",
+      "mingw-w64-x86_64-libiconv",
+      "groff"
+    ]
+  },
+  "mingw-w64-x86_64-glib2": {
+    "FILENAME": [
+      "mingw-w64-x86_64-glib2-2.90.1-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-glib2"
+    ],
+    "BASE": [
+      "mingw-w64-glib2"
+    ],
+    "VERSION": [
+      "2.90.1-1"
+    ],
+    "DESC": [
+      "Common C routines used by GTK+ 3 and other libs (mingw-w64)"
+    ],
+    "CSIZE": [
+      "5471610"
+    ],
+    "ISIZE": [
+      "42155364"
+    ],
+    "SHA256SUM": [
+      "152ba3b2cfb35feebc0fcb690889b16a6f0c2b89ced52e65aea45d089f86d219"
+    ],
+    "URL": [
+      "https://gitlab.gnome.org/GNOME/glib"
+    ],
+    "LICENSE": [
+      "spdx:LGPL-2.1-or-later"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1791402340"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/37676716326/job/112982006656)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-gettext-runtime",
+      "mingw-w64-x86_64-libffi",
+      "mingw-w64-x86_64-pcre2",
+      "mingw-w64-x86_64-python",
+      "mingw-w64-x86_64-python-packaging",
+      "mingw-w64-x86_64-zlib"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-meson",
+      "mingw-w64-x86_64-gettext-tools",
+      "mingw-w64-x86_64-gobject-introspection",
+      "mingw-w64-x86_64-pkgconf",
+      "mingw-w64-x86_64-python-setuptools",
+      "mingw-w64-x86_64-python-docutils"
+    ]
+  },
+  "mingw-w64-x86_64-graphite2": {
+    "FILENAME": [
+      "mingw-w64-x86_64-graphite2-1.3.15-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-graphite2"
+    ],
+    "BASE": [
+      "mingw-w64-graphite2"
+    ],
+    "VERSION": [
+      "1.3.15-1"
+    ],
+    "DESC": [
+      "Font rendering capabilities for complex non-Roman writing systems (mingw-w64)"
+    ],
+    "CSIZE": [
+      "153194"
+    ],
+    "ISIZE": [
+      "612669"
+    ],
+    "SHA256SUM": [
+      "6ad20d6c16e559f7c4b06fe71248e1201c7edf494d04e5721ed7f9b3f7fd1f74"
+    ],
+    "URL": [
+      "https://github.com/silnrsi/graphite"
+    ],
+    "LICENSE": [
+      "spdx:LGPL-2.1-or-later"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1780525121"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/26916211151/job/79406381143)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-cc-libs"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cmake",
+      "mingw-w64-x86_64-ninja",
+      "mingw-w64-x86_64-python",
+      "mingw-w64-x86_64-cc"
+    ]
+  },
+  "mingw-w64-x86_64-harfbuzz": {
+    "FILENAME": [
+      "mingw-w64-x86_64-harfbuzz-15.1.0-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-harfbuzz"
+    ],
+    "BASE": [
+      "mingw-w64-harfbuzz"
+    ],
+    "VERSION": [
+      "15.1.0-1"
+    ],
+    "DESC": [
+      "OpenType text shaping engine (mingw-w64) (mingw-w64)"
+    ],
+    "CSIZE": [
+      "2793263"
+    ],
+    "ISIZE": [
+      "22351065"
+    ],
+    "SHA256SUM": [
+      "ee718d4598d9e29fa53ad33b99034d8e036e8e5aa04038d908e8fcd74367608a"
+    ],
+    "URL": [
+      "https://harfbuzz.github.io/"
+    ],
+    "LICENSE": [
+      "spdx:MIT"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1793835323"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/41934692151/job/126940096041)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-cc-libs",
+      "mingw-w64-x86_64-freetype",
+      "mingw-w64-x86_64-glib2",
+      "mingw-w64-x86_64-graphite2",
+      "mingw-w64-x86_64-libpng",
+      "mingw-w64-x86_64-zlib"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-gobject-introspection",
+      "mingw-w64-x86_64-meson",
+      "mingw-w64-x86_64-pkgconf",
+      "mingw-w64-x86_64-python",
+      "mingw-w64-x86_64-ragel",
+      "mingw-w64-x86_64-cairo",
+      "mingw-w64-x86_64-chafa",
+      "mingw-w64-x86_64-gtk-doc",
+      "mingw-w64-x86_64-icu"
+    ],
+    "CHECKDEPENDS": [
+      "mingw-w64-x86_64-python-fonttools",
+      "mingw-w64-x86_64-python-setuptools"
+    ]
+  },
+  "mingw-w64-x86_64-icu": {
+    "FILENAME": [
+      "mingw-w64-x86_64-icu-78.3-4-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-icu"
+    ],
+    "BASE": [
+      "mingw-w64-icu"
+    ],
+    "VERSION": [
+      "78.3-4"
+    ],
+    "DESC": [
+      "International Components for Unicode library (mingw-w64)"
+    ],
+    "CSIZE": [
+      "23975763"
+    ],
+    "ISIZE": [
+      "97688049"
+    ],
+    "SHA256SUM": [
+      "8486a018aca2e56d1fcd2eed2069011f2e1da02e03af72b38916ee06cbe7203f"
+    ],
+    "URL": [
+      "https://icu.unicode.org/home/"
+    ],
+    "LICENSE": [
+      "spdx:ICU"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1785531629"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/30664929708/job/91269596123)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-cc-libs"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-autotools",
+      "autoconf-archive"
+    ]
+  },
+  "mingw-w64-x86_64-libffi": {
+    "FILENAME": [
+      "mingw-w64-x86_64-libffi-3.8.0-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-libffi"
+    ],
+    "BASE": [
+      "mingw-w64-libffi"
+    ],
+    "VERSION": [
+      "3.8.0-1"
+    ],
+    "DESC": [
+      "A portable, high level programming interface to various calling conventions (mingw-w64)"
+    ],
+    "CSIZE": [
+      "51683"
+    ],
+    "ISIZE": [
+      "166253"
+    ],
+    "SHA256SUM": [
+      "6dad7f3c6c900d3c64a4fe0c2764b405e678b22df3521d2284ffaeff0198b84b"
+    ],
+    "URL": [
+      "https://sourceware.org/libffi"
+    ],
+    "LICENSE": [
+      "spdx:MIT"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1786475416"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/31526379481/job/93895626042)"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-autotools",
+      "mingw-w64-x86_64-cc"
+    ]
+  },
+  "mingw-w64-x86_64-libgcc": {
+    "FILENAME": [
+      "mingw-w64-x86_64-libgcc-16.2.0-7-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-libgcc"
+    ],
+    "BASE": [
+      "mingw-w64-gcc"
+    ],
+    "VERSION": [
+      "16.2.0-7"
+    ],
+    "DESC": [
+      "Low-level runtime library shipped by GCC (mingw-w64)"
+    ],
+    "CSIZE": [
+      "77087"
+    ],
+    "ISIZE": [
+      "187835"
+    ],
+    "SHA256SUM": [
+      "6d1311b397ba33be542fd46bae3de60338bfd967e95e221847f01269e98983b8"
+    ],
+    "URL": [
+      "https://gcc.gnu.org"
+    ],
+    "LICENSE": [
+      "spdx:GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1794583230"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/43451381757/job/131974158484)"
+    ],
+    "CONFLICTS": [
+      "mingw-w64-x86_64-gcc-libs<16.2.0-4"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-libwinpthread"
+    ],
+    "MAKEDEPENDS": [
+      "flex",
+      "mingw-w64-x86_64-gcc",
+      "mingw-w64-x86_64-gcc-ada",
+      "mingw-w64-x86_64-autotools",
+      "mingw-w64-x86_64-binutils",
+      "mingw-w64-x86_64-crt",
+      "mingw-w64-x86_64-headers",
+      "mingw-w64-x86_64-gmp",
+      "mingw-w64-x86_64-isl",
+      "mingw-w64-x86_64-libiconv",
+      "mingw-w64-x86_64-mpc",
+      "mingw-w64-x86_64-mpfr",
+      "mingw-w64-x86_64-python",
+      "mingw-w64-x86_64-texinfo",
+      "mingw-w64-x86_64-windows-default-manifest",
+      "mingw-w64-x86_64-winpthreads",
+      "mingw-w64-x86_64-zlib",
+      "mingw-w64-x86_64-zstd"
+    ]
+  },
+  "mingw-w64-x86_64-libiconv": {
+    "FILENAME": [
+      "mingw-w64-x86_64-libiconv-1.19.1-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-libiconv"
+    ],
+    "BASE": [
+      "mingw-w64-libiconv"
+    ],
+    "VERSION": [
+      "1.19.1-1"
+    ],
+    "DESC": [
+      "Character encoding conversion library (mingw-w64)"
+    ],
+    "CSIZE": [
+      "742982"
+    ],
+    "ISIZE": [
+      "2553037"
+    ],
+    "SHA256SUM": [
+      "50e915aa36fdbe6c84acc8954e939275609ba051cdb4eeeff3884453c28efde0"
+    ],
+    "URL": [
+      "https://www.gnu.org/software/libiconv/"
+    ],
+    "LICENSE": [
+      "spdx:LGPL-2.1-or-later",
+      "documentation:spdx:GPL-3.0-or-later"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1793850121"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/41963051835/job/127033663392)"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-autotools",
+      "mingw-w64-x86_64-gettext-tools",
+      "mingw-w64-x86_64-gperf"
+    ]
+  },
+  "mingw-w64-x86_64-libjpeg-turbo": {
+    "FILENAME": [
+      "mingw-w64-x86_64-libjpeg-turbo-3.2.1-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-libjpeg-turbo"
+    ],
+    "BASE": [
+      "mingw-w64-libjpeg-turbo"
+    ],
+    "VERSION": [
+      "3.2.1-1"
+    ],
+    "DESC": [
+      "JPEG image codec with accelerated baseline compression and decompression (mingw-w64)"
+    ],
+    "CSIZE": [
+      "787551"
+    ],
+    "ISIZE": [
+      "7078684"
+    ],
+    "SHA256SUM": [
+      "26474b95df3cb70abae8c74653d0ab0eb7ae22eeb2c2342c0d54313998a96b04"
+    ],
+    "URL": [
+      "https://libjpeg-turbo.virtualgl.org/"
+    ],
+    "LICENSE": [
+      "custom:BSD-like"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1793175355"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/40655378009/job/122705031664)"
+    ],
+    "REPLACES": [
+      "mingw-w64-x86_64-libjpeg"
+    ],
+    "CONFLICTS": [
+      "mingw-w64-x86_64-libjpeg"
+    ],
+    "PROVIDES": [
+      "mingw-w64-x86_64-libjpeg"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-cc-libs"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-cmake",
+      "mingw-w64-x86_64-ninja",
+      "mingw-w64-x86_64-nasm"
+    ]
+  },
+  "mingw-w64-x86_64-libpng": {
+    "FILENAME": [
+      "mingw-w64-x86_64-libpng-1.6.59-2-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-libpng"
+    ],
+    "BASE": [
+      "mingw-w64-libpng"
+    ],
+    "VERSION": [
+      "1.6.59-2"
+    ],
+    "DESC": [
+      "A collection of routines used to create PNG format graphics (mingw-w64)"
+    ],
+    "CSIZE": [
+      "404396"
+    ],
+    "ISIZE": [
+      "2624540"
+    ],
+    "SHA256SUM": [
+      "8cf4e17ed9f592d23a5d1f1f8875c6a8da42eaf7772a997908565e94131cfc20"
+    ],
+    "URL": [
+      "http://www.libpng.org/pub/png/libpng.html"
+    ],
+    "LICENSE": [
+      "custom"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1792736852"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/39910343722/job/120271643590)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-zlib"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-autotools",
+      "mingw-w64-x86_64-cc"
+    ]
+  },
+  "mingw-w64-x86_64-libstdc++": {
+    "FILENAME": [
+      "mingw-w64-x86_64-libstdc++-16.2.0-7-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-libstdc++"
+    ],
+    "BASE": [
+      "mingw-w64-gcc"
+    ],
+    "VERSION": [
+      "16.2.0-7"
+    ],
+    "DESC": [
+      "C++ runtime libraries shipped by GCC (mingw-w64)"
+    ],
+    "GROUPS": [
+      "mingw-w64-x86_64-toolchain"
+    ],
+    "CSIZE": [
+      "797354"
+    ],
+    "ISIZE": [
+      "2697182"
+    ],
+    "SHA256SUM": [
+      "578db695632bdb5bafd716958c4caa62560f3de2633680b258ae6f684201276d"
+    ],
+    "URL": [
+      "https://gcc.gnu.org"
+    ],
+    "LICENSE": [
+      "spdx:GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1794583230"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/43451381757/job/131974158484)"
+    ],
+    "CONFLICTS": [
+      "mingw-w64-x86_64-gcc-libs<16.2.0-4"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-libgcc=16.2.0-7",
+      "mingw-w64-x86_64-libwinpthread",
+      "mingw-w64-x86_64-tzdata"
+    ],
+    "MAKEDEPENDS": [
+      "flex",
+      "mingw-w64-x86_64-gcc",
+      "mingw-w64-x86_64-gcc-ada",
+      "mingw-w64-x86_64-autotools",
+      "mingw-w64-x86_64-binutils",
+      "mingw-w64-x86_64-crt",
+      "mingw-w64-x86_64-headers",
+      "mingw-w64-x86_64-gmp",
+      "mingw-w64-x86_64-isl",
+      "mingw-w64-x86_64-libiconv",
+      "mingw-w64-x86_64-mpc",
+      "mingw-w64-x86_64-mpfr",
+      "mingw-w64-x86_64-python",
+      "mingw-w64-x86_64-texinfo",
+      "mingw-w64-x86_64-windows-default-manifest",
+      "mingw-w64-x86_64-winpthreads",
+      "mingw-w64-x86_64-zlib",
+      "mingw-w64-x86_64-zstd"
+    ]
+  },
+  "mingw-w64-x86_64-libsystre": {
+    "FILENAME": [
+      "mingw-w64-x86_64-libsystre-1.0.2-3-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-libsystre"
+    ],
+    "BASE": [
+      "mingw-w64-libsystre"
+    ],
+    "VERSION": [
+      "1.0.2-3"
+    ],
+    "DESC": [
+      "Wrapper library around TRE that provides POSIX API (mingw-w64)"
+    ],
+    "CSIZE": [
+      "8655"
+    ],
+    "ISIZE": [
+      "27564"
+    ],
+    "SHA256SUM": [
+      "ea20a54127fe2a606ef0f2bef62b1abef77710840b661b832a933b4020bfe316"
+    ],
+    "URL": [
+      "https://github.com/msys2/MINGW-packages/tree/master/mingw-w64-libsystre"
+    ],
+    "LICENSE": [
+      "spdx:BSD-2-Clause"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1788883375"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/34248458570/job/102136430878)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-libtre"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-meson"
+    ]
+  },
+  "mingw-w64-x86_64-libtre": {
+    "FILENAME": [
+      "mingw-w64-x86_64-libtre-0.9.0-2-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-libtre"
+    ],
+    "BASE": [
+      "mingw-w64-libtre"
+    ],
+    "VERSION": [
+      "0.9.0-2"
+    ],
+    "DESC": [
+      "The approximate regex matching library and agrep command line tool (mingw-w64)"
+    ],
+    "CSIZE": [
+      "83058"
+    ],
+    "ISIZE": [
+      "273804"
+    ],
+    "SHA256SUM": [
+      "c4051508d063258e1e02dd29615edb7d73c5c5f582ae42795fdd92e7ddce506b"
+    ],
+    "URL": [
+      "https://github.com/laurikari/tre"
+    ],
+    "LICENSE": [
+      "BSD"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1759589902"
+    ],
+    "PACKAGER": [
+      "CI (msys2/msys2-autobuild/c6213b4d/18245774916)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-gettext-runtime"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-autotools",
+      "mingw-w64-x86_64-gettext-tools",
+      "git"
+    ]
+  },
+  "mingw-w64-x86_64-libwinpthread": {
+    "FILENAME": [
+      "mingw-w64-x86_64-libwinpthread-14.0.0.r598.ge3d18511f-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-libwinpthread"
+    ],
+    "BASE": [
+      "mingw-w64-winpthreads"
+    ],
+    "VERSION": [
+      "14.0.0.r598.ge3d18511f-1"
+    ],
+    "DESC": [
+      "MinGW-w64 winpthreads library (mingw-w64)"
+    ],
+    "GROUPS": [
+      "mingw-w64-x86_64-toolchain"
+    ],
+    "CSIZE": [
+      "34634"
+    ],
+    "ISIZE": [
+      "75903"
+    ],
+    "SHA256SUM": [
+      "942a62a3ecafbb4f5a80016685a0e3002a8de903012eed49c213e4f5b693668a"
+    ],
+    "URL": [
+      "https://www.mingw-w64.org/"
+    ],
+    "LICENSE": [
+      "spdx:MIT AND BSD-3-Clause"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1793701195"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/41616648465/job/125851650345)"
+    ],
+    "REPLACES": [
+      "mingw-w64-x86_64-libwinpthread-git"
+    ],
+    "CONFLICTS": [
+      "mingw-w64-x86_64-libwinpthread-git"
+    ],
+    "PROVIDES": [
+      "mingw-w64-x86_64-libwinpthread-git"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-autotools",
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-crt",
+      "mingw-w64-x86_64-headers",
+      "git"
+    ]
+  },
+  "mingw-w64-x86_64-md4c": {
+    "FILENAME": [
+      "mingw-w64-x86_64-md4c-0.6.0-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-md4c"
+    ],
+    "BASE": [
+      "mingw-w64-md4c"
+    ],
+    "VERSION": [
+      "0.6.0-1"
+    ],
+    "DESC": [
+      "C Markdown parser implementation compliant to CommonMark specification"
+    ],
+    "CSIZE": [
+      "117183"
+    ],
+    "ISIZE": [
+      "486782"
+    ],
+    "SHA256SUM": [
+      "9e0cf723b44d1143657b068b3d6078bf10acbf581d5d2fa07009ba4f4d8e35a1"
+    ],
+    "URL": [
+      "https://github.com/mity/md4c"
+    ],
+    "LICENSE": [
+      "spdx:MIT"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1790108549"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/35779694015/job/106921752501)"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-cmake",
+      "mingw-w64-x86_64-ninja"
+    ]
+  },
+  "mingw-w64-x86_64-openssl": {
+    "FILENAME": [
+      "mingw-w64-x86_64-openssl-3.6.5-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-openssl"
+    ],
+    "BASE": [
+      "mingw-w64-openssl"
+    ],
+    "VERSION": [
+      "3.6.5-1"
+    ],
+    "DESC": [
+      "The Open Source toolkit for Secure Sockets Layer and Transport Layer Security (mingw-w64)"
+    ],
+    "CSIZE": [
+      "8301542"
+    ],
+    "ISIZE": [
+      "61993252"
+    ],
+    "SHA256SUM": [
+      "389d1af21e99223d9e2cd32d4c073131b276da85be7636bd8d23571f6938864f"
+    ],
+    "URL": [
+      "https://openssl-library.org"
+    ],
+    "LICENSE": [
+      "spdx:Apache-2.0"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1790711162"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/36621355220/job/109587273393)"
+    ],
+    "OPTDEPENDS": [
+      "mingw-w64-x86_64-ca-certificates"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-autotools"
+    ]
+  },
+  "mingw-w64-x86_64-pcre2": {
+    "FILENAME": [
+      "mingw-w64-x86_64-pcre2-10.49-2-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-pcre2"
+    ],
+    "BASE": [
+      "mingw-w64-pcre2"
+    ],
+    "VERSION": [
+      "10.49-2"
+    ],
+    "DESC": [
+      "A library that implements Perl 5-style regular expressions (mingw-w64)"
+    ],
+    "CSIZE": [
+      "1445097"
+    ],
+    "ISIZE": [
+      "7456323"
+    ],
+    "SHA256SUM": [
+      "60211e4d11e0a891f9a55d8bbe8702c4cddace3a68967ac8eb82f1cffdcfca5f"
+    ],
+    "URL": [
+      "https://pcre.org/"
+    ],
+    "LICENSE": [
+      "spdx:BSD-3-Clause"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1794384192"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/42983842377/job/130400259119)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-bzip2",
+      "mingw-w64-x86_64-wineditline",
+      "mingw-w64-x86_64-zlib"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-autotools",
+      "mingw-w64-x86_64-cc"
+    ]
+  },
+  "mingw-w64-x86_64-qt5-base": {
+    "FILENAME": [
+      "mingw-w64-x86_64-qt5-base-5.15.19+kde+r96-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-qt5-base"
+    ],
+    "BASE": [
+      "mingw-w64-qt5-base"
+    ],
+    "VERSION": [
+      "5.15.19+kde+r96-1"
+    ],
+    "DESC": [
+      "A cross-platform application and UI framework (mingw-w64)"
+    ],
+    "GROUPS": [
+      "mingw-w64-x86_64-qt5"
+    ],
+    "CSIZE": [
+      "14133533"
+    ],
+    "ISIZE": [
+      "88108797"
+    ],
+    "SHA256SUM": [
+      "38b5b4dac5f706b61796b4d0833f0163e765c7243062546a379f04de2357fe2e"
+    ],
+    "URL": [
+      "https://www.qt.io/"
+    ],
+    "LICENSE": [
+      "spdx:LGPL-3.0-only WITH Qt-GPL-exception-1.0 AND GPL-3.0-or-later AND GPL-2.0-or-later AND GFDL-1.3-no-invariants-only"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1780573085"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/26949290928/job/79510134364)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-dbus",
+      "mingw-w64-x86_64-double-conversion",
+      "mingw-w64-x86_64-fontconfig",
+      "mingw-w64-x86_64-freetype",
+      "mingw-w64-x86_64-harfbuzz",
+      "mingw-w64-x86_64-icu",
+      "mingw-w64-x86_64-libjpeg-turbo",
+      "mingw-w64-x86_64-libpng",
+      "mingw-w64-x86_64-md4c",
+      "mingw-w64-x86_64-openssl",
+      "mingw-w64-x86_64-pcre2",
+      "mingw-w64-x86_64-sqlite3",
+      "mingw-w64-x86_64-vulkan",
+      "mingw-w64-x86_64-zlib",
+      "mingw-w64-x86_64-zstd"
+    ],
+    "OPTDEPENDS": [
+      "mingw-w64-x86_64-firebird: Firebird/iBase driver",
+      "mingw-w64-x86_64-libmariadbclient: MySQL/MariaDB driver",
+      "mingw-w64-x86_64-postgresql: PostgreSQL driver",
+      "mingw-w64-x86_64-angleproject: ANGLE OpenGL ES API translation layer"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-pkgconf",
+      "mingw-w64-x86_64-dbus",
+      "mingw-w64-x86_64-double-conversion",
+      "mingw-w64-x86_64-egl-headers",
+      "mingw-w64-x86_64-fontconfig",
+      "mingw-w64-x86_64-freetype",
+      "mingw-w64-x86_64-gles-headers",
+      "mingw-w64-x86_64-harfbuzz",
+      "mingw-w64-x86_64-icu",
+      "mingw-w64-x86_64-libjpeg-turbo",
+      "mingw-w64-x86_64-libpng",
+      "mingw-w64-x86_64-md4c",
+      "mingw-w64-x86_64-openssl",
+      "mingw-w64-x86_64-pcre2",
+      "mingw-w64-x86_64-sqlite3",
+      "mingw-w64-x86_64-vulkan",
+      "mingw-w64-x86_64-vulkan-headers",
+      "mingw-w64-x86_64-zlib",
+      "mingw-w64-x86_64-zstd",
+      "mingw-w64-x86_64-firebird",
+      "mingw-w64-x86_64-libmariadbclient",
+      "mingw-w64-x86_64-postgresql",
+      "git",
+      "rsync"
+    ]
+  },
+  "mingw-w64-x86_64-qt5-tools": {
+    "FILENAME": [
+      "mingw-w64-x86_64-qt5-tools-5.15.19-2-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-qt5-tools"
+    ],
+    "BASE": [
+      "mingw-w64-qt5-tools"
+    ],
+    "VERSION": [
+      "5.15.19-2"
+    ],
+    "DESC": [
+      "A cross-platform application and UI framework (Development Tools, QtHelp) (mingw-w64)"
+    ],
+    "GROUPS": [
+      "mingw-w64-x86_64-qt5"
+    ],
+    "CSIZE": [
+      "6461769"
+    ],
+    "ISIZE": [
+      "23863990"
+    ],
+    "SHA256SUM": [
+      "a96e2a38efe9ecba3ef9164b21bfc758c9b7dc0db7de061002f61398e0d00b95"
+    ],
+    "URL": [
+      "https://www.qt.io/"
+    ],
+    "LICENSE": [
+      "spdx:LGPL-3.0-only WITH Qt-GPL-exception-1.0 AND GPL-3.0-or-later AND GPL-2.0-or-later AND GFDL-1.3-no-invariants-only"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1791622370"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/38039337234/job/114176284604)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-qt5-base"
+    ],
+    "OPTDEPENDS": [
+      "mingw-w64-x86_64-clang-libs",
+      "mingw-w64-x86_64-qt5-activeqt"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-qt5-declarative",
+      "mingw-w64-x86_64-qt5-activeqt",
+      "mingw-w64-x86_64-clang",
+      "mingw-w64-x86_64-llvm-tools",
+      "mingw-w64-x86_64-vulkan-headers",
+      "rsync"
+    ]
+  },
+  "mingw-w64-x86_64-qt5-translations": {
+    "FILENAME": [
+      "mingw-w64-x86_64-qt5-translations-5.15.19-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-qt5-translations"
+    ],
+    "BASE": [
+      "mingw-w64-qt5-translations"
+    ],
+    "VERSION": [
+      "5.15.19-1"
+    ],
+    "DESC": [
+      "A cross-platform application and UI framework (Translations) (mingw-w64)"
+    ],
+    "GROUPS": [
+      "mingw-w64-x86_64-qt5"
+    ],
+    "CSIZE": [
+      "1963909"
+    ],
+    "ISIZE": [
+      "15458293"
+    ],
+    "SHA256SUM": [
+      "c8525b4cbecfb60ad09ac5918f5b05fbcf852021e63119c5932e019c30dcfd0a"
+    ],
+    "URL": [
+      "https://www.qt.io/"
+    ],
+    "LICENSE": [
+      "spdx:LGPL-3.0-only WITH Qt-GPL-exception-1.0"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1780578403"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/26951978040/job/79519250734)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-qt5-base"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-qt5-tools"
+    ]
+  },
+  "mingw-w64-x86_64-sqlite": {
+    "FILENAME": [
+      "mingw-w64-x86_64-sqlite-3.54.1-2-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-sqlite"
+    ],
+    "BASE": [
+      "mingw-w64-sqlite"
+    ],
+    "VERSION": [
+      "3.54.1-2"
+    ],
+    "DESC": [
+      "A C library that implements an SQL database engine (mingw-w64)"
+    ],
+    "CSIZE": [
+      "2499029"
+    ],
+    "ISIZE": [
+      "21891419"
+    ],
+    "SHA256SUM": [
+      "24e84a64427b44c94407873d53b6c98613682225c46696c0c5dbb5d9a1924182"
+    ],
+    "URL": [
+      "https://www.sqlite.org/"
+    ],
+    "LICENSE": [
+      "PublicDomain"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1793721058"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/41667864898/job/126027970435)"
+    ],
+    "REPLACES": [
+      "mingw-w64-x86_64-sqlite3"
+    ],
+    "CONFLICTS": [
+      "mingw-w64-x86_64-sqlite3"
+    ],
+    "PROVIDES": [
+      "mingw-w64-x86_64-sqlite3=3.54.1"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-tcl",
+      "mingw-w64-x86_64-zlib"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc"
+    ]
+  },
+  "mingw-w64-x86_64-vulkan-loader": {
+    "FILENAME": [
+      "mingw-w64-x86_64-vulkan-loader-1~1.4.363.0-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-vulkan-loader"
+    ],
+    "BASE": [
+      "mingw-w64-vulkan-loader"
+    ],
+    "VERSION": [
+      "1~1.4.363.0-1"
+    ],
+    "DESC": [
+      "Vulkan Installable Client Driver (ICD) Loader (mingw-w64)"
+    ],
+    "GROUPS": [
+      "mingw-w64-x86_64-vulkan-devel"
+    ],
+    "CSIZE": [
+      "223456"
+    ],
+    "ISIZE": [
+      "927385"
+    ],
+    "SHA256SUM": [
+      "281fa31b1a023485d4fd04a092a8b5e9ca2f59804df7fcf9f2d4e5aaa5438af0"
+    ],
+    "URL": [
+      "https://www.khronos.org/vulkan/"
+    ],
+    "LICENSE": [
+      "spdx:Apache-2.0"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1790898965"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/36943128654/job/110639013972)"
+    ],
+    "PROVIDES": [
+      "mingw-w64-x86_64-vulkan"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-cmake",
+      "mingw-w64-x86_64-ninja",
+      "mingw-w64-x86_64-python",
+      "mingw-w64-x86_64-vulkan-headers"
+    ]
+  },
+  "mingw-w64-x86_64-xz": {
+    "FILENAME": [
+      "mingw-w64-x86_64-xz-5.8.4-1-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-xz"
+    ],
+    "BASE": [
+      "mingw-w64-xz"
+    ],
+    "VERSION": [
+      "5.8.4-1"
+    ],
+    "DESC": [
+      "Library and command line tools for XZ and LZMA compressed files (mingw-w64)"
+    ],
+    "CSIZE": [
+      "433655"
+    ],
+    "ISIZE": [
+      "2947475"
+    ],
+    "SHA256SUM": [
+      "2de0f26da60b7ff7aa192a226330d7de6b1099cb9b9f9de4145affb80146bbc8"
+    ],
+    "URL": [
+      "https://tukaani.org/xz"
+    ],
+    "LICENSE": [
+      "spdx:0BSD AND LGPL-2.1-or-later AND GPL-2.0-or-later"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1788979148"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/34389532584/job/102594147019)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-gettext-runtime"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-autotools",
+      "mingw-w64-x86_64-gettext-tools",
+      "mingw-w64-x86_64-doxygen",
+      "po4a"
+    ]
+  },
+  "mingw-w64-x86_64-zlib": {
+    "FILENAME": [
+      "mingw-w64-x86_64-zlib-1.4-2-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-zlib"
+    ],
+    "BASE": [
+      "mingw-w64-zlib"
+    ],
+    "VERSION": [
+      "1.4-2"
+    ],
+    "DESC": [
+      "Compression library implementing the deflate compression method found in gzip and PKZIP (mingw-w64)"
+    ],
+    "CSIZE": [
+      "889705"
+    ],
+    "ISIZE": [
+      "1876577"
+    ],
+    "SHA256SUM": [
+      "2a065fb3311d6c08bd2c7431a092b912ade08a83954474e06ea4eb0479d908cd"
+    ],
+    "URL": [
+      "https://www.zlib.net/"
+    ],
+    "LICENSE": [
+      "spdx:Zlib"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1794059704"
+    ],
+    "PACKAGER": [
+      "CI (https://github.com/msys2/msys2-autobuild/actions/runs/42379051368/job/128422597115)"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-cmake",
+      "mingw-w64-x86_64-ninja",
+      "mingw-w64-x86_64-bzip2"
+    ]
+  },
+  "mingw-w64-x86_64-zstd": {
+    "FILENAME": [
+      "mingw-w64-x86_64-zstd-1.5.7-2-any.pkg.tar.zst"
+    ],
+    "NAME": [
+      "mingw-w64-x86_64-zstd"
+    ],
+    "BASE": [
+      "mingw-w64-zstd"
+    ],
+    "VERSION": [
+      "1.5.7-2"
+    ],
+    "DESC": [
+      "Zstandard - Fast real-time compression algorithm (mingw-w64)"
+    ],
+    "CSIZE": [
+      "669879"
+    ],
+    "ISIZE": [
+      "3734402"
+    ],
+    "SHA256SUM": [
+      "1add6705b344664f6aca108c85f79ab5bdd9e1162662bb06a4cf40a34f6e0907"
+    ],
+    "URL": [
+      "https://facebook.github.io/zstd/"
+    ],
+    "LICENSE": [
+      "spdx:BSD-3-Clause OR GPL-2.0-or-later"
+    ],
+    "ARCH": [
+      "any"
+    ],
+    "BUILDDATE": [
+      "1777662937"
+    ],
+    "PACKAGER": [
+      "CI (msys2/msys2-autobuild/actions/runs/25228967898/job/73979493998)"
+    ],
+    "DEPENDS": [
+      "mingw-w64-x86_64-cc-libs"
+    ],
+    "MAKEDEPENDS": [
+      "mingw-w64-x86_64-cc",
+      "mingw-w64-x86_64-cmake",
+      "mingw-w64-x86_64-ninja"
+    ]
+  }
+}

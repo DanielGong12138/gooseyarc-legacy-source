@@ -1,0 +1,253 @@
+diff -ruN --strip-trailing-cr '--exclude=cinema' '--exclude=qt' '--exclude=sdl' mgba-0.10.5/include/mgba/internal/gba/memory.h mgba-0.10.5-goose-independent/include/mgba/internal/gba/memory.h
+--- mgba-0.10.5/include/mgba/internal/gba/memory.h	2026-11-29 02:21:12.350707700 +0000
++++ mgba-0.10.5-goose-independent/include/mgba/internal/gba/memory.h	2026-11-23 06:29:22.000000000 +0000
+@@ -58,7 +58,7 @@
+ 
+ enum {
+ 	SIZE_BIOS = 0x00004000,
+-	SIZE_WORKING_RAM = 0x00040000,
++	SIZE_WORKING_RAM = 0x00080000,
+ 	SIZE_WORKING_IRAM = 0x00008000,
+ 	SIZE_IO = 0x00000400,
+ 	SIZE_PALETTE_RAM = 0x00000400,
+@@ -70,7 +70,7 @@
+ 	SIZE_CART_SRAM = 0x00008000,
+ 	SIZE_CART_SRAM512 = 0x00010000,
+ 	SIZE_CART_FLASH512 = 0x00010000,
+-	SIZE_CART_FLASH1M = 0x00020000,
++	SIZE_CART_FLASH1M = 0x00080000,
+ 	SIZE_CART_EEPROM = 0x00002000,
+ 	SIZE_CART_EEPROM512 = 0x00000200,
+ 
+diff -ruN --strip-trailing-cr '--exclude=cinema' '--exclude=qt' '--exclude=sdl' mgba-0.10.5/include/mgba/internal/gba/serialize.h mgba-0.10.5-goose-independent/include/mgba/internal/gba/serialize.h
+--- mgba-0.10.5/include/mgba/internal/gba/serialize.h	2026-11-29 02:21:12.352606000 +0000
++++ mgba-0.10.5-goose-independent/include/mgba/internal/gba/serialize.h	2026-11-23 06:29:22.000000000 +0000
+@@ -270,6 +270,7 @@
+ DECL_BITFIELD(GBASerializedSavedataFlags, uint8_t);
+ DECL_BITS(GBASerializedSavedataFlags, FlashState, 0, 2);
+ DECL_BIT(GBASerializedSavedataFlags, FlashBank, 4);
++DECL_BITS(GBASerializedSavedataFlags, FlashBankExtra, 6, 2);
+ DECL_BIT(GBASerializedSavedataFlags, DustSettling, 5);
+ 
+ DECL_BITFIELD(GBASerializedMiscFlags, uint32_t);
+@@ -415,7 +416,7 @@
+ 	uint8_t wram[SIZE_WORKING_RAM];
+ };
+ 
+-static_assert(sizeof(struct GBASerializedState) == 0x61000, "GBA savestate struct sized wrong");
++static_assert(sizeof(struct GBASerializedState) == 0xA1000, "GBA savestate struct sized wrong");
+ 
+ struct VDir;
+ 
+diff -ruN --strip-trailing-cr '--exclude=cinema' '--exclude=qt' '--exclude=sdl' mgba-0.10.5/src/gba/memory.c mgba-0.10.5-goose-independent/src/gba/memory.c
+--- mgba-0.10.5/src/gba/memory.c	2026-11-29 02:21:12.108282200 +0000
++++ mgba-0.10.5-goose-independent/src/gba/memory.c	2026-11-22 15:37:46.000000000 +0000
+@@ -458,7 +458,9 @@
+ 	return value;
+ }
+ 
++uint32_t gooseEditorCapability;
+ uint32_t GBALoad32(struct ARMCore* cpu, uint32_t address, int* cycleCounter) {
++	if (address == 0x04fffa18u) return gooseEditorCapability;
+ 	struct GBA* gba = (struct GBA*) cpu->master;
+ 	struct GBAMemory* memory = &gba->memory;
+ 	uint32_t value = 0;
+diff -ruN --strip-trailing-cr '--exclude=cinema' '--exclude=qt' '--exclude=sdl' mgba-0.10.5/src/gba/savedata.c mgba-0.10.5-goose-independent/src/gba/savedata.c
+--- mgba-0.10.5/src/gba/savedata.c	2026-11-29 02:21:12.119029800 +0000
++++ mgba-0.10.5-goose-independent/src/gba/savedata.c	2026-11-23 06:29:22.000000000 +0000
+@@ -283,7 +283,7 @@
+ 	}
+ 
+ 	savedata->currentBank = savedata->data;
+-	if (end < SIZE_CART_FLASH512) {
++	if (end < flashSize) {
+ 		memset(&savedata->data[end], 0xFF, flashSize - end);
+ 	}
+ }
+@@ -365,6 +365,18 @@
+ 
+ uint8_t GBASavedataReadFlash(struct GBASavedata* savedata, uint16_t address) {
+ 	if (savedata->command == FLASH_COMMAND_ID) {
++        if (address >= 0x18 && address < 0x20) {
++            static const uint8_t ramCapability[8] = {0x45,0x47,0x52,0x31,0,0,8,0};
++            return ramCapability[address - 0x18];
++        }
++
++        /* Read-only capability query. Stock Flash IDs and normal data reads
++         * remain unchanged; unsupported emulators cannot alias editor writes. */
++        if (address >= 0x10 && address < 0x18) {
++            static const uint8_t capability[8] = {0x45,0x47,0x53,0x34,8,2,0,0};
++            return capability[address - 0x10];
++        }
++
+ 		if (savedata->type == SAVEDATA_FLASH512) {
+ 			if (address < 2) {
+ 				return FLASH_MFG_PANASONIC >> (address * 8);
+@@ -393,7 +405,7 @@
+ 			mTimingSchedule(savedata->timing, &savedata->dust, FLASH_PROGRAM_CYCLES);
+ 			break;
+ 		case FLASH_COMMAND_SWITCH_BANK:
+-			if (address == 0 && value < 2) {
++			if (address == 0 && value < 8) {
+ 				_flashSwitchBank(savedata, value);
+ 			} else {
+ 				mLOG(GBA_SAVE, GAME_ERROR, "Bad flash bank switch");
+@@ -606,7 +618,7 @@
+ 	if ((savedata->vf->size(savedata->vf) & 0xFF) != sizeof(buffer)) {
+ 		// Writing past the end of the file can invalidate the file mapping
+ 		if (savedata->type == SAVEDATA_FLASH1M) {
+-			bank = savedata->currentBank == &savedata->data[0x10000];
++			bank = (int)((savedata->currentBank - savedata->data) >> 16);
+ 		}
+ 		savedata->vf->unmap(savedata->vf, savedata->data, size);
+ 		savedata->data = NULL;
+@@ -702,7 +714,9 @@
+ 	state->savedata.command = savedata->command;
+ 	GBASerializedSavedataFlags flags = 0;
+ 	flags = GBASerializedSavedataFlagsSetFlashState(flags, savedata->flashState);
+-	flags = GBASerializedSavedataFlagsTestFillFlashBank(flags, savedata->currentBank == &savedata->data[0x10000]);
++	unsigned bank = savedata->data ? (unsigned)((savedata->currentBank - savedata->data) >> 16) : 0;
++	flags = GBASerializedSavedataFlagsTestFillFlashBank(flags, bank & 1);
++	flags = GBASerializedSavedataFlagsSetFlashBankExtra(flags, bank >> 1);
+ 
+ 	if (mTimingIsScheduled(savedata->timing, &savedata->dust)) {
+ 		STORE_32(savedata->dust.when - mTimingCurrentTime(savedata->timing), 0, &state->savedata.settlingDust);
+@@ -731,7 +745,7 @@
+ 	LOAD_16(savedata->settling, 0, &state->savedata.settlingSector);
+ 
+ 	if (savedata->type == SAVEDATA_FLASH1M) {
+-		_flashSwitchBank(savedata, GBASerializedSavedataFlagsGetFlashBank(flags));
++		_flashSwitchBank(savedata, GBASerializedSavedataFlagsGetFlashBank(flags) | (GBASerializedSavedataFlagsGetFlashBankExtra(flags) << 1));
+ 	}
+ 
+ 	if (GBASerializedSavedataFlagsIsDustSettling(flags)) {
+@@ -742,6 +756,7 @@
+ }
+ 
+ void _flashSwitchBank(struct GBASavedata* savedata, int bank) {
++	if (bank < 0 || bank > 7) return;
+ 	mLOG(GBA_SAVE, DEBUG, "Performing flash bank switch to bank %i", bank);
+ 	if (bank > 0 && savedata->type == SAVEDATA_FLASH512) {
+ 		mLOG(GBA_SAVE, INFO, "Updating flash chip from 512kb to 1Mb");
+diff -ruN --strip-trailing-cr '--exclude=cinema' '--exclude=qt' '--exclude=sdl' mgba-0.10.5/src/platform/libretro/libretro.c mgba-0.10.5-goose-independent/src/platform/libretro/libretro.c
+--- mgba-0.10.5/src/platform/libretro/libretro.c	2026-11-29 02:21:12.014037800 +0000
++++ mgba-0.10.5-goose-independent/src/platform/libretro/libretro.c	2026-11-27 01:52:37.000000000 +0000
+@@ -23,6 +23,8 @@
+ #include <mgba/gba/core.h>
+ #include <mgba/gba/interface.h>
+ #include <mgba/internal/gba/gba.h>
++#include <mgba/internal/gba/cheats.h>
++#include "../../gba/cheats/gameshark.h"
+ #endif
+ #include <mgba-util/memory.h>
+ #include <mgba-util/vfs.h>
+@@ -1046,7 +1048,7 @@
+ 		_doDeferredSetup();
+ 	}
+ 	struct VFile* vfm = VFileFromConstMemory(data, size);
+-	bool success = mCoreLoadStateNamed(core, vfm, SAVESTATE_RTC);
++	bool success = mCoreLoadStateNamed(core, vfm, SAVESTATE_RTC | SAVESTATE_SAVEDATA);
+ 	vfm->close(vfm);
+ 	return success;
+ }
+@@ -1057,58 +1059,46 @@
+ 
+ void retro_cheat_set(unsigned index, bool enabled, const char* code) {
+ 	UNUSED(index);
+-	UNUSED(enabled);
+-	struct mCheatDevice* device = core->cheatDevice(core);
+-	struct mCheatSet* cheatSet = NULL;
+-	if (mCheatSetsSize(&device->cheats)) {
+-		cheatSet = *mCheatSetsGetPointer(&device->cheats, 0);
+-	} else {
+-		cheatSet = device->createSet(device, NULL);
+-		mCheatAddSet(device, cheatSet);
++	if (!enabled || !code) {
++		return;
+ 	}
+-// Convert the super wonky unportable libretro format to something normal
++	struct mCheatDevice* device = core->cheatDevice(core);
++	/* 鹅改：每条金手指一个独立的 set，GS v1/v2 与 v3 等格式不会互相锁定 */
++	struct mCheatSet* cheatSet = device->createSet(device, NULL);
++	mCheatAddSet(device, cheatSet);
++	int type = 0;
+ #ifdef M_CORE_GBA
+-	if (core->platform(core) == mPLATFORM_GBA) {
+-		char realCode[] = "XXXXXXXX XXXXXXXX";
+-		size_t len = strlen(code) + 1; // Include null terminator
+-		size_t i, pos;
+-		for (i = 0, pos = 0; i < len; ++i) {
+-			if (isspace((int) code[i]) || code[i] == '+') {
+-				realCode[pos] = ' ';
+-			} else {
+-				realCode[pos] = code[i];
+-			}
+-			if ((pos == 13 && (realCode[pos] == ' ' || !realCode[pos])) || pos == 17) {
+-				realCode[pos] = '\0';
+-				mCheatAddLine(cheatSet, realCode, 0);
+-				pos = 0;
+-				continue;
+-			}
+-			++pos;
++	if (core->platform(core) == mPLATFORM_GBA && code[0] == '!') {
++		const char* bar = strchr(code, '|');
++		if (bar) {
++			size_t n = (size_t) (bar - code);
++			if (n == 3 && !strncmp(code, "!CB", 3)) type = GBA_CHEAT_CODEBREAKER;
++			else if (n == 4 && !strncmp(code, "!RAW", 4)) type = GBA_CHEAT_VBA;
++			else if (n == 4 && !strncmp(code, "!GS1", 4)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_GSAV1); type = GBA_CHEAT_GAMESHARK; }
++			else if (n == 5 && !strncmp(code, "!GS1R", 5)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_GSAV1_RAW); type = GBA_CHEAT_GAMESHARK; }
++			else if (n == 4 && !strncmp(code, "!GS3", 4)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_PARV3); type = GBA_CHEAT_PRO_ACTION_REPLAY; }
++			else if (n == 5 && !strncmp(code, "!GS3R", 5)) { GBACheatSetGameSharkVersion((struct GBACheatSet*) cheatSet, GBA_GS_PARV3_RAW); type = GBA_CHEAT_PRO_ACTION_REPLAY; }
++			code = bar + 1;
+ 		}
+ 	}
+ #endif
+-#ifdef M_CORE_GB
+-	if (core->platform(core) == mPLATFORM_GB) {
+-		char realCode[] = "XXX-XXX-XXX";
+-		size_t len = strlen(code) + 1; // Include null terminator
+-		size_t i, pos;
+-		for (i = 0, pos = 0; i < len; ++i) {
+-			if (isspace((int) code[i]) || code[i] == '+') {
+-				realCode[pos] = '\0';
+-			} else {
+-				realCode[pos] = code[i];
++	char line[64];
++	size_t pos = 0;
++	for (const char* p = code;; ++p) {
++		char ch = *p;
++		if (!ch || ch == '+' || ch == '\n' || ch == '\r' || ch == ';') {
++			while (pos && line[pos - 1] == ' ') --pos;
++			line[pos] = '\0';
++			if (pos) {
++				mCheatAddLine(cheatSet, line, type);
+ 			}
+-			if (pos == 11 || !realCode[pos]) {
+-				realCode[pos] = '\0';
+-				mCheatAddLine(cheatSet, realCode, 0);
+-				pos = 0;
+-				continue;
+-			}
+-			++pos;
++			pos = 0;
++			if (!ch) break;
++			continue;
+ 		}
++		if (pos == 0 && ch == ' ') continue;
++		if (pos < sizeof(line) - 1) line[pos++] = ch;
+ 	}
+-#endif
+ 	if (cheatSet->refresh) {
+ 		cheatSet->refresh(cheatSet, device);
+ 	}
+@@ -1130,7 +1120,9 @@
+ 	return false;
+ }
+ 
++extern uint32_t gooseEditorCapability;
+ void* retro_get_memory_data(unsigned id) {
++	if (id == 0x47534544u) return &gooseEditorCapability;
+ 	switch (id) {
+ 	case RETRO_MEMORY_SAVE_RAM:
+ 		return savedata;

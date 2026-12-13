@@ -1,0 +1,2 @@
+# Keep every file byte-for-byte (patches and SHA256SUMS must match exactly)
+* -text

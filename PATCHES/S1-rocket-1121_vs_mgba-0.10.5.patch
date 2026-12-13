@@ -1,0 +1,11 @@
+--- /d/gr21/out/mgba-0.10.5/src/platform/libretro/libretro.c	2025-03-09 03:09:26.000000000 +0000
++++ /d/gr21/mgba-0.10.5-goose-rocket-1121/src/platform/libretro/libretro.c	2026-12-01 14:13:30.682967300 +0000
+@@ -1046,7 +1046,7 @@
+ 		_doDeferredSetup();
+ 	}
+ 	struct VFile* vfm = VFileFromConstMemory(data, size);
+-	bool success = mCoreLoadStateNamed(core, vfm, SAVESTATE_RTC);
++	bool success = mCoreLoadStateNamed(core, vfm, SAVESTATE_RTC | SAVESTATE_SAVEDATA);
+ 	vfm->close(vfm);
+ 	return success;
+ }

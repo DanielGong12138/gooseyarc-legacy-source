@@ -1,0 +1,7 @@
+﻿上游：https://github.com/mgba-emu/mgba/tree/26b7884bc25a5933960f3cdcd98bac1ae14d42e2
+基于 mGBA 0.10.5，MPL-2.0。源码压缩包包含本次修改；patch 文件可用于上游对应提交。
+改动：64 MiB ROM 映射、512 KiB EWRAM、512 KiB Flash / 8 银行、SG Flash ID、完整存档映射及 3 位银行状态保存。软件渲染的 SDL 前端无需 epoxy。
+Windows 64 位由 WSL MinGW GCC 13 构建；SDL2 2.30.12。依赖 SDL2.dll、libwinpthread-1.dll 已随附。
+SG_QA_BUILD 仅生成额外的自动取帧测试程序；交付的 mGBA-SoulGold.exe 不含该测试宏。
+构建脚本包含本机路径；迁移后请调整 src、构建目录及 SDL2 路径。
+该构建使用灵魂金专用扩展硬件约定，不替换现有通用 mGBA。

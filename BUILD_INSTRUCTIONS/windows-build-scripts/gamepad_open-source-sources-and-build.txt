@@ -1,0 +1,12 @@
+﻿mGBA 0.10.5，MPL-2.0；完整修改源码见同目录tar.gz。
+https://github.com/mgba-emu/mgba/tree/26b7884bc25a5933960f3cdcd98bac1ae14d42e2
+复用原生Qt按键录入界面与SDL设备输入，增加标准映射、数据库、死区、实时测试、F10/Ctrl+F10入口。自动更新入口停用，避免被通用核心覆盖。
+SDL_GameControllerDB：zlib许可证；版本及SHA见来源JSON。
+https://github.com/mdqinc/SDL_GameControllerDB
+Qt 5.15.19+kde+r96-1来自MSYS2，动态链接。Qt和运行库许可证在模拟器licenses目录；允许按许可证替换兼容DLL、调试或重新构建，不做安装完整性限制。
+Qt对应源码提交：https://invent.kde.org/qt/qt/qtbase/-/tree/fbed962c3195ab3952fa54d40e012ad1a4fdc42b
+MSYS2对应构建配方、补丁和源代码获取方式：https://github.com/msys2/MINGW-packages/tree/master/mingw-w64-qt5-base
+精确依赖软件包、版本、项目网址及SHA256见MSYS2依赖来源与校验.json；二进制来源https://repo.msys2.org/mingw/mingw64/。
+构建需要MinGW-w64、CMake、Ninja、SDL2与Qt5 Widgets/Network/LinguistTools。build_qt.py保留交叉构建选项，关闭LTO和更新器。
+D:/SGInput与D:/SGBase是本地ASCII路径联接，迁移时调整；Qt Windows构建工具经脚本处理WSL路径。
+AntiMicroX仅作调研，未复制其代码或打包其程序：https://github.com/AntiMicroX/antimicrox
